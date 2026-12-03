@@ -103,6 +103,166 @@
       "description": "Layout and merge Solaris LOP branches cleanly in /stage.",
       "functions": ["organize_current_stage"],
       "tags": ["solaris", "lop", "layout", "organize"]
+    },
+    {
+      "slug": "mw-studio-verified-build",
+      "title": "Prompt-to-H22 Verified Build Sandbox",
+      "module": "tools.mw_studio.h22_agent_sandbox",
+      "file": "scripts/python/tools/mw_studio/h22_agent_sandbox.py",
+      "maturity": "lab-tested",
+      "description": "Build a prompt in an isolated _agent_runs/<run_id>/ hython run (domains sop_hda, vex_velocity, kitbash_packer), clean-reload the HDA, export a strict-usdchecker USD with MaterialX and render a Karma proof PNG. @Asset mentions resolve against the asset library's library.sqlite.",
+      "functions": ["run_verified_build", "resolve_vault_asset", "export_sop_geo_to_usd"],
+      "tags": ["prompt", "build", "sandbox", "hda", "vex", "karma", "usdchecker", "fx"]
+    },
+    {
+      "slug": "mw-studio-creative-presets",
+      "title": "VEX Velocity Fields, Brick Packer & Parametric Monolith",
+      "module": "tools.mw_studio.h22_creative_presets",
+      "file": "scripts/python/tools/mw_studio/h22_creative_presets.py",
+      "maturity": "lab-tested",
+      "description": "Cook one of 4 VEX velocity field presets (crown, swirl, tendril, orbital), a procedural brick/kitbash surface packer, or a multi-tier parametric monolith subnet ready for HDA conversion.",
+      "functions": ["build_velocity_field_sop", "build_procedural_packer", "build_parametric_monolith_subnet"],
+      "tags": ["vex", "velocity", "fx", "packer", "kitbash", "hda", "procedural"]
+    },
+    {
+      "slug": "mw-studio-verifiers",
+      "title": "H22 Node Schema Probe & Build Verifiers",
+      "module": "tools.mw_studio.h22_verifiers",
+      "file": "scripts/python/tools/mw_studio/h22_verifiers.py",
+      "maturity": "lab-tested",
+      "description": "Probe live node types and parms before writing code, query Crucible recipes, clean-reload an HDA with a parm sweep, run usdchecker --strict plus a MaterialX audit on a stage, and step a sim to check frame-1 reset and finite values.",
+      "functions": ["probe_node_schema", "query_crucible_recipes", "verify_hda_clean_reload", "verify_solaris_stage", "verify_sim_frames"],
+      "tags": ["verify", "schema", "hda", "usdchecker", "materialx", "sim", "vellum", "pyro"]
+    },
+    {
+      "slug": "mw-studio-graph-inspector",
+      "title": "Network Inspector, Diagnostics & Auto-Docs",
+      "module": "tools.mw_studio.h22_graph_inspector",
+      "file": "scripts/python/tools/mw_studio/h22_graph_inspector.py",
+      "maturity": "lab-tested",
+      "description": "Read-only NetworkBox-aware serializer for SOP/LOP/OBJ networks: Stage Map, cook profile, dead nodes, attribute audit, dependency tracing, semantic box colors and a Markdown summary.",
+      "functions": ["inspect_network", "trace_dependencies", "color_code_network_boxes", "generate_auto_docs"],
+      "tags": ["inspect", "diagnostics", "network", "docs", "read-only"]
+    },
+    {
+      "slug": "mw-studio-vex-patcher",
+      "title": "Hash-Guarded VEX Wrangle Patcher",
+      "module": "tools.mw_studio.h22_vex_patcher",
+      "file": "scripts/python/tools/mw_studio/h22_vex_patcher.py",
+      "maturity": "lab-tested",
+      "description": "Read a wrangle's snippet and SHA-256, then patch it only if the hash still matches, cook it and roll back on error.",
+      "functions": ["get_wrangle_state", "patch_vex_wrangle"],
+      "tags": ["vex", "wrangle", "patch", "rollback"]
+    },
+    {
+      "slug": "mw-studio-live-bridge",
+      "title": "Live GUI Bridge Client (:9876, One Undo)",
+      "module": "tools.mw_studio.h22_live_bridge",
+      "file": "scripts/python/tools/mw_studio/h22_live_bridge.py",
+      "maturity": "lab-tested",
+      "description": "Deliver a verified run into a live Houdini GUI as one Undo group, with a hand-edit hash guard, or export a non-destructive layers/fx USD layer when no GUI is listening. Start the GUI side with mw-studio-live-bridge-server.",
+      "functions": ["bridge_status", "deliver_verified_run", "deliver_with_single_undo", "capture_viewport"],
+      "tags": ["live", "bridge", "undo", "deliver", "viewport"]
+    },
+    {
+      "slug": "mw-studio-live-bridge-server",
+      "title": "Live GUI Bridge Server (run inside Houdini)",
+      "module": "tools.mw_studio.h22_live_bridge_server",
+      "file": "scripts/python/tools/mw_studio/h22_live_bridge_server.py",
+      "maturity": "lab-tested",
+      "description": "Start or stop the 127.0.0.1:9876 JSON-line server in a Houdini GUI session; commands run on the main thread through hdefereval.",
+      "functions": ["start_bridge", "stop_bridge", "handle_bridge_command"],
+      "tags": ["live", "bridge", "server", "gui"]
+    },
+    {
+      "slug": "mw-studio-comfy-stage-loop",
+      "title": "ComfyUI Reference <-> Stage Look-Dev Loop",
+      "module": "tools.mw_studio.h22_comfy_stage_loop",
+      "file": "scripts/python/tools/mw_studio/h22_comfy_stage_loop.py",
+      "maturity": "lab-tested",
+      "description": "Turn a reference image and prompt into a grounded stage brief with library @Asset picks, and turn a Karma render into 3 silhouette-locked ComfyUI look-dev variations under the single-GPU guard.",
+      "functions": ["reference_to_stage_brief", "karma_to_lookdev_ideas", "analyze_reference_image", "comfy_loop_status"],
+      "tags": ["comfyui", "reference", "lookdev", "brief", "gpu-guard"]
+    },
+    {
+      "slug": "h22-docs-catalog",
+      "title": "H22 Node & Help Docs Catalog (FTS5)",
+      "module": "tools.mw_studio.h22_docs_catalog",
+      "file": "scripts/python/tools/mw_studio/h22_docs_catalog.py",
+      "maturity": "lab-tested",
+      "description": "Search 4,569 live H22 node types, SideFX Labs nodes, official help docs and gotcha cards, or fetch one node's exact parms and help excerpt. Database: H22_CATALOG_DB (default <USD_LIBRARY_ROOT>/_index/h22_catalog.sqlite); build_h22_catalog needs hython.",
+      "functions": ["search_catalog", "get_node_spec", "catalog_stats", "build_h22_catalog"],
+      "tags": ["docs", "catalog", "nodes", "help", "labs", "fts5", "pure-python"]
+    },
+    {
+      "slug": "h22-video-harness",
+      "title": "Karma XPU -> HUD -> H.264 Video Harness",
+      "module": "tools.mw_studio.h22_video_harness",
+      "file": "scripts/python/tools/mw_studio/h22_video_harness.py",
+      "maturity": "lab-tested",
+      "description": "Render a parameter sweep, a sim, or a build timelapse through Karma XPU with a Pillow HUD into an H.264 MP4 as visual proof of a build.",
+      "functions": ["render_video_harness"],
+      "tags": ["karma", "video", "mp4", "sweep", "sim", "timelapse", "proof"]
+    },
+    {
+      "slug": "h22-repair-dpo-logger",
+      "title": "Verified SFT & Repair DPO Logger",
+      "module": "tools.mw_studio.h22_repair_dpo_logger",
+      "file": "scripts/python/tools/mw_studio/h22_repair_dpo_logger.py",
+      "maturity": "lab-tested",
+      "description": "Append deduplicated, secret-scrubbed (prompt -> H22 code) SFT rows and (failed, repaired) DPO pairs from verified runs.",
+      "functions": ["log_verified_sft", "log_repair_dpo", "dataset_stats", "scrub_secrets"],
+      "tags": ["dataset", "sft", "dpo", "training"]
+    },
+    {
+      "slug": "apex-autorig",
+      "title": "Composable APEX Auto-Rig (UsdSkel export)",
+      "module": "tools.mw_studio.apex_autorig_engine",
+      "file": "scripts/python/tools/mw_studio/apex_autorig_engine.py",
+      "maturity": "lab-tested",
+      "description": "Build a modular APEX rig from components on a mesh and skeleton, compile an apex.Graph template, check 4-bone capture sparsity and export strict UsdSkel.",
+      "functions": ["build_composable_apex_rig", "verify_apex_graph_template", "measure_four_bone_sparsity", "parse_components"],
+      "tags": ["apex", "rig", "autorig", "usdskel", "kinefx"]
+    },
+    {
+      "slug": "apex-skeleton-bridge",
+      "title": "Pre-Rig Prep & Guide Skeleton Bridge",
+      "module": "tools.mw_studio.apex_skeleton_bridge",
+      "file": "scripts/python/tools/mw_studio/apex_skeleton_bridge.py",
+      "maturity": "lab-tested",
+      "description": "VDB/island pre-rig prep and a mirrored biped guide skeleton fitted to the mesh bbox, through native H22 or the SkinTokens/UniRig backends when installed.",
+      "functions": ["run_skeleton_bridge", "backend_status", "default_biped_guide_joints", "fit_guide_joints_to_bbox", "measure_mirror_symmetry", "measure_containment"],
+      "tags": ["apex", "skeleton", "guide", "unirig", "mirror"]
+    },
+    {
+      "slug": "apex-rom-harness",
+      "title": "APEX ROM Calisthenics Stress Harness",
+      "module": "tools.mw_studio.apex_rom_harness",
+      "file": "scripts/python/tools/mw_studio/apex_rom_harness.py",
+      "maturity": "lab-tested",
+      "description": "Run a 24-frame range-of-motion test with a 4-metric deformation audit, one-shot biharmonic repair and a Karma MP4; verify Kimodo .npz retargets and log APEX SFT/DPO rows.",
+      "functions": ["run_rom_harness", "verify_kimodo_retarget", "log_apex_sft_record"],
+      "tags": ["apex", "rom", "deformation", "retarget", "kimodo", "video"]
+    },
+    {
+      "slug": "apex-ml-deformer",
+      "title": "ML Deformer (ONNX) for APEX Characters",
+      "module": "tools.mw_studio.apex_ml_deformer",
+      "file": "scripts/python/tools/mw_studio/apex_ml_deformer.py",
+      "maturity": "lab-tested",
+      "description": "Export a linear pose-to-delta ONNX model, verify it with onnxruntime and the H22 ML Deformer SOPs, attach it to an APEX character, or chain skeleton -> rig -> ROM -> ML deformer as one job.",
+      "functions": ["verify_h22_ml_deformer_sops", "attach_onnx_to_apex_character", "export_linear_pca_onnx", "run_studio_job"],
+      "tags": ["apex", "ml-deformer", "onnx", "pca"]
+    },
+    {
+      "slug": "mtlx-author",
+      "title": "Dual UsdPreviewSurface + MaterialX Author & Audit",
+      "module": "tools.mw_studio.mtlx_author",
+      "file": "scripts/python/tools/mw_studio/mtlx_author.py",
+      "maturity": "lab-tested",
+      "description": "Author usdchecker-strict materials with UsdPreviewSurface and H22 MaterialX (standard_surface or open_pbr), bind per-face GeomSubsets, and run the 6-point MaterialX audit.",
+      "functions": ["author_pbr_material", "author_solid_material", "bind_material_subsets", "audit_stage_mtlx"],
+      "tags": ["materialx", "usd", "material", "geomsubsets", "audit"]
     }
   ]
 }
